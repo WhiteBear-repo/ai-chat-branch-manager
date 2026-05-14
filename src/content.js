@@ -20,3 +20,25 @@ box.style.cssText = `
   font-family: sans-serif;
 `;
 document.body.appendChild(box);
+
+// content.js - 修正版
+
+// 监听来自 popup 的消息
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  console.log("content 收到消息:", request);
+
+  if (request.action === "changeColor") {
+    // 改变页面背景色
+    document.body.style.backgroundColor = request.color;
+    sendResponse({ status: "颜色已改为 " + request.color });
+  } else if (request.action === "getTitle") {
+    // 返回页面标题
+    sendResponse({ title: document.title });
+  } else {
+    sendResponse({ error: "未知操作" });
+  }
+
+  return true; // 重要：表示会异步响应
+});
+
+console.log("content script 已加载，等待消息...");

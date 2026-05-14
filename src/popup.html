@@ -3,14 +3,77 @@
 
 <head>
   <meta charset="UTF-8">
+  <style>
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: sans-serif;
+      margin: 0;
+    }
+
+    button {
+      background: #10a37f;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 4px 0;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #0e8a6b;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 8px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+
+    hr {
+      margin: 12px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 6px;
+      margin: 4px 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+  </style>
 </head>
 
 <body>
-  <div style="width: 300px; padding: 16px;">
-    <h3>我的第一个插件</h3>
-    <p>插件正在运行！</p>
-    <button id="myButton">点击我</button>
-  </div>
+  <h3>网页控制台</h3>
+
+  <button id="btnBlue">变蓝色</button>
+  <button id="btnGreen">变绿色</button>
+  <button id="btnGetTitle">获取页面标题</button>
+
+  <hr>
+
+  <div class="section-title">📦 数据存储（自动保存）</div>
+  <input type="text" id="noteInput" placeholder="输入要保存的文字">
+  <button id="btnSave">保存数据</button>
+  <button id="btnLoad">读取数据</button>
+  <button id="btnDelete">删除数据</button>
+
+  <div id="result" class="result"></div>
+
   <script src="popup.js"></script>
 </body>
 
